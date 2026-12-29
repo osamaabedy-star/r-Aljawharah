@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e9">
+<title>قراءة في الشخصية — الجوهرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#f6f1ea;--paper:#fffdf9;--ink:#514b47;--muted:#8b817a;--rose:#b9827c;--rose2:#ead8d2;--gold:#b69a6a;--line:#eee5dc;--sage:#9da99a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#efe3dc 0,transparent 30%),radial-gradient(circle at 90% 85%,#e9e8df 0,transparent 28%),var(--bg);color:var(--ink);font-family:'Tajawal',sans-serif;min-height:100vh}
+button,select{font:inherit}
+.wrap{width:min(960px,100%);margin:auto;padding:28px 18px 60px}
+.entry{min-height:calc(100vh - 56px);display:grid;place-items:center;transition:opacity .7s ease,transform .7s ease}
+.entry-card{width:min(500px,100%);text-align:center;background:rgba(255,253,249,.9);border:1px solid rgba(255,255,255,.95);border-radius:28px;padding:42px 30px;box-shadow:0 24px 70px rgba(104,83,70,.09);position:relative;overflow:hidden}
+.eyebrow{color:var(--rose);font-size:12px;letter-spacing:1.5px;font-weight:700}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Amiri',serif;font-size:38px;font-weight:700;margin:10px 0;color:#62544e}
+.lead{color:var(--muted);line-height:2;font-size:15px;margin:0 auto 26px;max-width:360px}
+.field{text-align:right;margin:22px 0 18px}
+label{display:block;font-size:13px;color:#776c65;margin-bottom:9px}
+.date-selects{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:10px}
+select{width:100%;border:1px solid #e5d8cf;background:#fffdfa;border-radius:14px;padding:13px 10px;color:#5d514a;outline:none;cursor:pointer;text-align:center}
+select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b9827c1c}
+.primary{border:0;background:linear-gradient(120deg,#b9827c,#c99d91);color:white;padding:14px 25px;border-radius:30px;cursor:pointer;width:100%;font-weight:700;box-shadow:0 9px 22px #b9827c35;transition:.25s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px #b9827c45}
+.error{color:#a65e58;font-size:13px;min-height:20px;margin:10px 0 0}
+.note{font-size:11px;color:#a19790;line-height:1.8;margin:20px 0 0}
+.report{display:none;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.report.show{display:block}
+.report.visible{opacity:1;transform:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.pill{border:1px solid #e6d9cf;border-radius:30px;padding:8px 13px;background:#fffaf5}
+.hero{background:linear-gradient(135deg,#fffdf9,#f1e5df);border:1px solid #fff;border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 18px 48px #6d55400d;margin-bottom:18px}
+.hero .small{font-size:12px;color:var(--rose);letter-spacing:1px}
+.hero h2{font-family:'Amiri',serif;font-size:35px;color:#66534c;margin:12px 0 8px}
+.hero p{line-height:2;color:#81756d;margin:0 auto;max-width:640px}
+.date-line{display:inline-block;margin-top:18px;color:#a08465;font-size:13px;border-top:1px solid #e5d7cb;padding-top:12px}
+.section-title{font-family:'Amiri',serif;font-size:25px;color:#6b5b53;margin:30px 4px 14px}
+.hint-text{font-size:13px;color:var(--muted);margin:-6px 4px 16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+.flip-card{perspective:1200px;min-height:295px}
+.flip-card.wide{grid-column:1/-1;min-height:255px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:21px;padding:22px 20px;box-shadow:0 10px 28px #6957470a;border:1px solid #fff;display:flex;flex-direction:column}
+.flip-front{background:linear-gradient(145deg,#efe3db,#e6d4c8);align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:filter .2s}
+.flip-front:hover{filter:brightness(.98)}
+.flip-front .num{width:46px;height:46px;border-radius:50%;border:1px solid #cbb3a3;display:grid;place-items:center;color:#6d5b53;font-weight:700;font-size:16px;margin-bottom:12px;background:#fffaf5}
+.flip-front h3{font-family:'Amiri',serif;font-size:22px;color:#6d5b53;margin:0 0 6px}
+.flip-front span{font-size:12px;color:#8b7167}
+.flip-back{background:rgba(255,253,249,.96);transform:rotateY(180deg);justify-content:space-between;overflow-y:auto}
+.flip-back h3{font-size:17px;color:#6d5b53;margin:0 0 8px;border-bottom:1px solid #eee5dc;padding-bottom:6px}
+.flip-back p{font-size:14px;line-height:1.85;color:#81766e;margin:0 0 12px}
+
+.rate-box{border-top:1px dashed #e5d8cf;padding-top:10px;margin-top:auto}
+.rate-label{font-size:12px;color:#8b817a;margin-bottom:7px;display:block}
+.rate-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rate-btn{border:1px solid #e0d2c8;background:#fffaf5;color:#6d5b53;border-radius:10px;padding:7px 0;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s}
+.rate-btn:hover{background:#f2e5df}
+.rate-btn.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+.score-box{background:linear-gradient(135deg,#fffdf9,#efe3dc);border:1px solid #fff;border-radius:26px;padding:34px 24px;text-align:center;margin-top:26px;box-shadow:0 16px 40px #6d554012}
+.score-box .label{font-size:14px;color:var(--rose);font-weight:700;margin-bottom:6px}
+.score-value{font-family:'Amiri',serif;font-size:76px;line-height:1.05;font-weight:700;color:#62544e;margin:10px 0}
+.score-status{font-size:14px;color:var(--muted);margin:0}
+
+.after-score-msg{display:none;background:#fff7f4;border:1px solid #e5cfc7;border-radius:22px;padding:22px 24px;text-align:center;margin-top:16px;color:#5c453e;font-family:'Amiri',serif;font-size:28px;font-weight:700;box-shadow:0 10px 26px rgba(104,83,70,.07)}
+.after-score-msg.show{display:block}
+
+.quote{background:#e9ece5;border-radius:22px;padding:24px;text-align:center;margin-top:20px;color:#657064;line-height:2}
+.quote strong{display:block;font-family:'Amiri',serif;font-size:23px;font-weight:700;margin-bottom:6px}
+.footer{text-align:center;color:#a49a92;font-size:11px;margin:25px 0 0;line-height:1.9}
+.actions{text-align:center;margin-top:20px}
+.secondary{background:transparent;border:1px solid #d9c9be;color:#8b7167;border-radius:30px;padding:10px 18px;cursor:pointer}
+
+@media(max-width:768px){
+  .wrap{padding:16px 13px 42px}
+  .entry{min-height:calc(100vh - 32px)}
+  .entry-card{padding:34px 20px;border-radius:24px}
+  h1{font-size:32px}
+  .hero{padding:28px 18px}
+  .hero h2{font-size:29px}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .flip-card,.flip-card.wide{grid-column:auto;min-height:310px}
+  .score-value{font-size:62px}
+  .after-score-msg{font-size:24px;padding:18px 16px}
+  .top{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="entry" id="entry">
+    <div class="entry-card">
+      <div class="eyebrow">مساحة صغيرة للتأمل</div>
+      <h1>قراءة في شخصية الجوهرة</h1>
+      <p class="lead">كل إنسان حكاية من المسؤولية والاهتمامات والتجارب. اختاري تاريخ ميلادك لنبدأ هذه القراءة الهادئة.</p>
+      <div class="field">
+        <label>تاريخ الميلاد (اليوم / الشهر / السنة)</label>
+        <div class="date-selects">
+          <select id="day" aria-label="اليوم"><option value="">اليوم</option></select>
+          <select id="month" aria-label="الشهر"><option value="">الشهر</option></select>
+          <select id="year" aria-label="السنة"><option value="">السنة</option></select>
+        </div>
+      </div>
+      <button class="primary" id="enter">الدخول إلى القراءة</button>
+      <div class="error" id="error" aria-live="polite"></div>
+      <p class="note">هذه قراءة ودّية مبنية على معلومات محدودة، وليست اختبارًا نفسيًا أو تشخيصًا.</p>
+    </div>
+  </section>
+
+  <main class="report" id="report">
+    <div class="top"><span class="pill">الجوهرة • الظهران</span><span>تأمل • فهم • تقدير</span></div>
+    <section class="hero">
+      <div class="small">ملامح من الحكاية</div>
+      <h2>شخصية تجمع بين المسؤولية وحب الحياة</h2>
+      <p>في حياة الجوهرة بالظهران مزيج جميل من الجذور؛ أب سعودي وأم مصرية، وحضور يجمع بين الاعتماد على النفس، والاهتمام بالعائلة، وحب التجربة والتجديد.</p>
+      <div class="date-line" id="dateText">30 يناير 1979 • الظهران</div>
+    </section>
+
+    <h2 class="section-title">بطاقات من ملامح شخصيتك</h2>
+    <p class="hint-text">اضغطي على كل بطاقة لفتحها وقراءتها، ثم اختاري نسبة انطباقها عليك.</p>
+    <section class="cards" id="cardsGrid"></section>
+
+    <div class="score-box" id="scoreBox">
+      <div class="label">نسبة التقييم الإجمالية</div>
+      <div class="score-value" id="finalScore">0%</div>
+      <p class="score-status" id="scoreStatus">تم تقييم 0 من 7 بطاقات</p>
+    </div>
+
+    <div class="after-score-msg" id="afterScoreMsg">أحا الشبشب ضاع أحا دا كان بصباع</div>
+
+    <div class="quote"><strong>رسالة إليك يا جوهرة</strong>من حقك أن تهتمي بنفسك، وأن تفرحي بأسرتك، وتسافري، وتعيشي لحظات جميلة. المسؤولية لا تلغي حقك في الحياة، والاهتمام بالآخرين لا ينبغي أن يجعلك تنسين نفسك.</div>
+    <div class="actions"><button class="secondary" onclick="window.print()">طباعة القراءة</button></div>
+    <div class="footer">صُممت هذه القراءة بروح التقدير واللطف<br>كل إنسان أوسع من وصف واحد</div>
+  </main>
+</div>
+
+<script>
+const daySel = document.getElementById('day');
+const monthSel = document.getElementById('month');
+const yearSel = document.getElementById('year');
+const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+for(let d=1; d<=31; d++) daySel.innerHTML += `<option value="${d}">${d}</option>`;
+months.forEach((m,i)=> monthSel.innerHTML += `<option value="${i+1}">${m}</option>`);
+for(let y=2026; y>=1920; y--) yearSel.innerHTML += `<option value="${y}">${y}</option>`;
+
+const cardData = [
+  {title:'الاعتماد على النفس', text:'عملك لإعالة نفسك وأسرتك يعكس تحملًا للمسؤولية وممارسة يومية للاعتماد على الذات، وهي قيمة تستحق التقدير.'},
+  {title:'الاهتمام بالعائلة', text:'حرصك على التفاصيل اليومية للأسرة وتوثيق لحظاتها الجميلة يعكسان مكانة العائلة في أولوياتك.'},
+  {title:'العناية بالنفس', text:'اهتمامك بمظهرك وعنايتك الشخصية يشيران إلى أن الأناقة والاهتمام بالذات جزء أصيل من شخصيتك.'},
+  {title:'حب التجربة والتجديد', text:'سفرك إلى بلدان متعددة ومشاركتك تفاصيل يومك في الظهران وخارجها يعكسان شغفك بالتغيير والتعرف إلى ثقافات جديدة.'},
+  {title:'روح اجتماعية', text:'تحبين التواصل ومشاركة أخبارك وصور يومك مع المقربين، وتجدين في التفاعل مساحة دافئة ومهمة.'},
+  {title:'التقدير والكلمة الجميلة', text:'يسعدك المدح والتقدير الصادق، وهذا احتياج إنساني طبيعي يظهر في حرصك على الكلمة الطيبة.'},
+  {title:'جذور وثقافة متوازنة', text:'انتماؤك لأب سعودي وأم مصرية يمنحك اتساعًا في الذائقة والمرونة الاجتماعية، مع حضور يجمع بين أصالة الخليج وحيوية مصر.', wide:true}
+];
+
+const ratings = new Array(cardData.length).fill(null);
+const grid = document.getElementById('cardsGrid');
+
+cardData.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'flip-card' + (item.wide ? ' wide' : '');
+  card.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front" onclick="this.closest('.flip-card').classList.add('flipped')">
+        <div class="num">${idx + 1}</div>
+        <h3>بطاقة ${idx + 1}</h3>
+        <span>اضغطي لفتح البطاقة</span>
+      </div>
+      <div class="flip-back">
+        <div>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </div>
+        <div class="rate-box">
+          <span class="rate-label">كم تنطبق عليك هذه البطاقة؟</span>
+          <div class="rate-btns">
+            ${[25,50,75,100].map(val => `<button type="button" class="rate-btn" data-idx="${idx}" data-val="${val}">${val}%</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.rate-btn');
+  if(!btn) return;
+  const idx = Number(btn.dataset.idx);
+  const val = Number(btn.dataset.val);
+  ratings[idx] = val;
+  btn.parentElement.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateScore();
+});
+
+function updateScore(){
+  const answered = ratings.filter(v => v !== null);
+  const total = answered.reduce((a,b)=>a+b, 0);
+  const avg = answered.length ? Math.round(total / answered.length) : 0;
+  document.getElementById('finalScore').textContent = avg + '%';
+  const complete = answered.length === cardData.length;
+  document.getElementById('scoreStatus').textContent = complete
+    ? `اكتمل التقييم بنجاح (${answered.length} من ${cardData.length} بطاقات)`
+    : `تم تقييم ${answered.length} من ${cardData.length} بطاقات`;
+  document.getElementById('afterScoreMsg').classList.toggle('show', complete);
+}
+
+const entry = document.getElementById('entry');
+const report = document.getElementById('report');
+const error = document.getElementById('error');
+
+document.getElementById('enter').addEventListener('click', () => {
+  if(daySel.value !== '30' || monthSel.value !== '1' || yearSel.value !== '1979'){
+    error.textContent = 'تاريخ الميلاد غير مطابق، يرجى اختيار اليوم والشهر والسنة بدقة.';
+    return;
+  }
+  error.textContent = '';
+  entry.style.opacity = '0';
+  entry.style.transform = 'translateY(-8px)';
+  setTimeout(() => {
+    entry.style.display = 'none';
+    report.classList.add('show');
+    requestAnimationFrame(() => report.classList.add('visible'));
+    document.getElementById('dateText').textContent = '30 يناير 1979 • الظهران';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }, 650);
+});
+</script>
+</body>
+</html>
